@@ -419,11 +419,182 @@ public class Main {
 
             System.out.println("\nCPU prepares to counterattack!");
 
+
+
+            if (cpuDigScore >= 70 && roll(0, 99) < 15) {
+
+                System.out.println("CPU SETTER DUMP!");
+
+                int dumpScore = cpuTeam.getMainSetter().getSetting()
+                        - team.getMainLibero().getReceive() / 2
+                        + roll(-10, 10);
+
+                if (roll(0, 99) < Math.max(10, Math.min(70, dumpScore))) {
+
+                    System.out.println("The setter catches your defense off guard!");
+                    System.out.println("CPU wins the point!");
+
+                    return;
+                }
+
+                System.out.println("YOUR LIBERO SAVES THE DUMP!");
+
+                passQuality = 2;
+
+                continue;
+            }
+
+
+
             Player cpuHitter;
 
-            if (roll(0,1) == 0) {
-                cpuHitter = cpuTeam.getMainOutside();
+            if (roll(0, 1) == 0) {
+
+                cpuHitter = cpuTeam.getMainOutside1();
+
+            } else {
+
+                cpuHitter = cpuTeam.getMainOutside2();
             }
+
+            System.out.println(cpuTeam.getMainSetter().getName()
+                    + " sets " + cpuHitter.getName() + "!");
+
+            int cpuSettingScore = cpuTeam.getMainSetter().getSetting();
+
+            if (cpuDigScore >= 85) {
+
+                cpuSettingScore += 10;
+
+            } else if (cpuDigScore < 70) {
+
+                cpuSettingScore -= 15;
+            }
+
+            cpuSettingScore += roll(-10, 10);
+
+            if (cpuSettingScore < 55) {
+
+                System.out.println("CPU SETTING ERROR!");
+                System.out.println("Your team wins the point!");
+
+                return;
+            }
+
+            int cpuAttackScore = cpuHitter.getAttack();
+
+            if (cpuSettingScore >= 90) {
+
+                System.out.println("CPU makes a perfect set!");
+
+                cpuAttackScore += 15;
+
+            } else if (cpuSettingScore >= 75) {
+
+                System.out.println("CPU makes a good set!");
+
+                cpuAttackScore += 5;
+
+            } else {
+
+                System.out.println("CPU makes a bad set!");
+
+                cpuAttackScore -= 15;
+            }
+
+            cpuAttackScore += roll(-15, 10);
+
+            cpuAttackScore = Math.max(5, Math.min(95, cpuAttackScore));
+
+            if (roll(0, 99) >= cpuAttackScore) {
+
+                System.out.println("CPU ATTACK ERROR!");
+                System.out.println("Your team wins the point!");
+
+                return;
+            }
+
+            int cpuTargetZone = roll(1, 3);
+
+            System.out.println("\nWHERE DO YOU EXPECT THE CPU TO ATTACK?");
+
+            System.out.println("1. Cross court");
+            System.out.println("2. Line");
+            System.out.println("3. Short court");
+
+            int defenseChoice = readChoice(input, 1, 3);
+
+            Player defender;
+
+            if (cpuTargetZone == 1) {
+
+                defender = team.getMainOutside1();
+
+                System.out.println("CPU hits cross court!");
+
+            } else if (cpuTargetZone == 2) {
+
+                defender = team.getMainOutside2();
+
+                System.out.println("CPU hits down the line!");
+
+            } else {
+
+                defender = team.getMainLibero();
+
+                System.out.println("CPU tips the ball!");
+            }
+
+            int defenseScore = defender.getReceive();
+
+            if (defenseChoice == cpuTargetZone) {
+
+                defenseScore += 15;
+
+                System.out.println("You read the attack correctly!");
+
+            } else {
+
+                defenseScore -= 10;
+
+                System.out.println("Your defense is out of position!");
+            }
+
+            defenseScore += roll(-20, 20);
+
+            defenseScore = Math.max(5, Math.min(95, defenseScore));
+
+            if (roll(0, 99) >= defenseScore) {
+
+                System.out.println("CPU KILL!");
+                System.out.println("CPU wins the point!");
+
+                return;
+            }
+
+            System.out.println(defender.getName() + " digs the ball!");
+
+            if (defenseScore >= 90) {
+
+                System.out.println("PERFECT DIG!");
+
+                passQuality = 3;
+
+            } else if (defenseScore >= 70) {
+
+                System.out.println("GOOD DIG!");
+
+                passQuality = 2;
+
+            } else {
+
+                System.out.println("BAD DIG!");
+
+                passQuality = 1;
+            }
+
+            System.out.println("YOUR TEAM COUNTERATTACKS!");
         }
     }
 }
+
